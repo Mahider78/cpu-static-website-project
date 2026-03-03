@@ -1,0 +1,646 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Ethiopian Flag Colors */
+:root {
+    --flag-green: #078930;
+    --flag-yellow: #FCDD09;
+    --flag-red: #DA121A;
+    --flag-blue: #0F47AF;
+}
+
+/* Top Bar */
+.top-bar {
+    background: var(--flag-green);
+    padding: 8px 0;
+    color: white;
+    font-size: 14px;
+}
+
+.top-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.ethiopian-flag-small {
+    display: flex;
+    gap: 2px;
+}
+
+.flag-stripe {
+    width: 15px;
+    height: 3px;
+}
+
+.flag-stripe.green { background: var(--flag-green); }
+.flag-stripe.yellow { background: var(--flag-yellow); }
+.flag-stripe.red { background: var(--flag-red); }
+
+.official-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.domain {
+    font-weight: 600;
+    color: var(--flag-yellow);
+}
+
+/* Header */
+.header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.flag-logo {
+    position: relative;
+}
+
+.flag-circle {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--flag-green), var(--flag-yellow), var(--flag-red));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: rotateFlag 20s linear infinite;
+}
+
+@keyframes rotateFlag {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.flag-inner {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ethiopian-flag {
+    width: 40px;
+    height: 30px;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.flag-color {
+    height: 33.33%;
+}
+
+.flag-color.green { background: var(--flag-green); }
+.flag-color.yellow { background: var(--flag-yellow); }
+.flag-color.red { background: var(--flag-red); }
+
+.flag-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--flag-blue);
+    font-size: 14px;
+    animation: pulseStar 2s infinite;
+}
+
+@keyframes pulseStar {
+    0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.logo-text h1 {
+    font-size: 24px;
+    color: var(--flag-green);
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--flag-red);
+    font-weight: 600;
+}
+
+.gov-text {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Navigation */
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link:hover {
+    background: rgba(7, 137, 48, 0.1);
+    color: var(--flag-green);
+}
+
+.nav-link.active {
+    background: var(--flag-green);
+    color: white;
+}
+
+.apply-btn {
+    background: linear-gradient(135deg, var(--flag-green), var(--flag-yellow));
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(7, 137, 48, 0.3);
+}
+
+.apply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(7, 137, 48, 0.4);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--flag-green);
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, rgba(7, 137, 48, 0.1), rgba(252, 221, 9, 0.1));
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, var(--flag-green) 25%, transparent 25%),
+                linear-gradient(225deg, var(--flag-yellow) 25%, transparent 25%),
+                linear-gradient(315deg, var(--flag-red) 25%, transparent 25%);
+    opacity: 0.1;
+    border-radius: 50%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 20px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: var(--flag-green);
+}
+
+.tag-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.tag-dot.green { background: var(--flag-green); }
+.tag-dot.yellow { background: var(--flag-yellow); }
+.tag-dot.red { background: var(--flag-red); }
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #111;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: var(--flag-green);
+    position: relative;
+    display: inline-block;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, var(--flag-green), var(--flag-yellow));
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--flag-green), var(--flag-yellow));
+    color: white;
+    box-shadow: 0 4px 15px rgba(7, 137, 48, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(7, 137, 48, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--flag-green);
+    border: 2px solid var(--flag-green);
+}
+
+.btn-secondary:hover {
+    background: var(--flag-green);
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--flag-green);
+    border: 2px solid var(--flag-green);
+}
+
+.btn-outline:hover {
+    background: var(--flag-green);
+    color: white;
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+/* Stats */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--flag-green);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Section Styles */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    color: var(--flag-green);
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--flag-green), var(--flag-yellow));
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Facilities Grid */
+.facilities-section {
+    padding: 100px 0;
+}
+
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.facility-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.facility-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.facility-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.facility-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.facility-card:hover .facility-image img {
+    transform: scale(1.1);
+}
+
+.facility-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--flag-green);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.facility-content {
+    padding: 25px;
+}
+
+.facility-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--flag-green), var(--flag-yellow));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.facility-content h3 {
+    font-size: 1.3rem;
+    color: #111;
+    margin-bottom: 10px;
+}
+
+.facility-content p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.center-button {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Safety Section */
+.safety-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, rgba(7, 137, 48, 0.05), rgba(252, 221, 9, 0.05));
+}
+
+.safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.safety-item {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.safety-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.safety-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--flag-green), var(--flag-yellow));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    margin: 0 auto 25px;
+}
+
+.safety-item h3 {
+    color: var(--flag-green);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.safety-item p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Admissions Section */
+.admissions-section {
+    padding: 100px 0;
+}
+
+.admissions-card {
+    background: linear-gradient(135deg, var(--flag-green), var(--flag-yellow));
+    border-radius: 20px;
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.admissions-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.admissions-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.admissions-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.admissions-features {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature i {
+    color: var(--flag-yellow);
+}
+
+.admissions-image {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.floating-icons {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.icon-float {
+    position
